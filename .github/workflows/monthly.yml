@@ -41,7 +41,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs
+          git add -- data/forecast_log.csv data/history.csv data/latest.csv data/test_results.json docs/index.html docs/latest.csv
           git diff --cached --quiet || git commit -m "Monthly update"
           git push
         if: github.event_name == 'schedule' || inputs.refresh_data
